@@ -1,5 +1,31 @@
 export type Language = 'en' | 'kn'
 const strings = {
+  government: ['Government of Karnataka', 'ಕರ್ನಾಟಕ ಸರ್ಕಾರ'],
+  signIn: ['Sign in', 'ಪ್ರವೇಶಿಸಿ'],
+  signOut: ['Sign out', 'ಹೊರಬನ್ನಿ'],
+  signInPrompt: [
+    'Enter your mobile number to receive an OTP.',
+    'ಒಟಿಪಿ ಪಡೆಯಲು ನಿಮ್ಮ ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ.',
+  ],
+  mobileNumber: ['Mobile number', 'ಮೊಬೈಲ್ ಸಂಖ್ಯೆ'],
+  mobilePlaceholder: ['Enter mobile number', 'ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ'],
+  invalidMobile: [
+    'Enter a 10-digit mobile number starting with 6, 7, 8 or 9.',
+    '6, 7, 8 ಅಥವಾ 9 ರಿಂದ ಆರಂಭವಾಗುವ 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ.',
+  ],
+  sendOtp: ['Send OTP', 'ಒಟಿಪಿ ಕಳುಹಿಸಿ'],
+  verifyOtp: ['Verify OTP', 'ಒಟಿಪಿ ಪರಿಶೀಲಿಸಿ'],
+  otp: ['One-time password', 'ಒಂದು ಬಾರಿಯ ಪಾಸ್‌ವರ್ಡ್'],
+  otpPlaceholder: ['Enter 6-digit OTP', '6 ಅಂಕಿಯ ಒಟಿಪಿ ನಮೂದಿಸಿ'],
+  demoOtp: ['Your demo OTP is', 'ನಿಮ್ಮ ಡೆಮೊ ಒಟಿಪಿ'],
+  invalidOtp: ['Enter the demo OTP shown above.', 'ಮೇಲೆ ತೋರಿಸಿದ ಡೆಮೊ ಒಟಿಪಿ ನಮೂದಿಸಿ.'],
+  changeMobile: ['Change number', 'ಸಂಖ್ಯೆ ಬದಲಿಸಿ'],
+  needHelp: ['Need help?', 'ಸಹಾಯ ಬೇಕೇ?'],
+  demoSignIn: ['Demo only · No SMS will be sent.', 'ಡೆಮೊ ಮಾತ್ರ · ಎಸ್‌ಎಂಎಸ್ ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ.'],
+  signInHelp: [
+    'This is an independent demo. Use a sample number such as 9000000000. Select Send OTP, then enter the six digits shown on screen. Your number is not saved or sent anywhere.',
+    'ಇದು ಸ್ವತಂತ್ರ ಡೆಮೊ. 9000000000 ನಂತಹ ಮಾದರಿ ಸಂಖ್ಯೆ ಬಳಸಿ. ಒಟಿಪಿ ಕಳುಹಿಸಿ ಆಯ್ಕೆ ಮಾಡಿ, ನಂತರ ಪರದೆಯಲ್ಲಿ ತೋರಿಸಿದ ಆರು ಅಂಕಿಗಳನ್ನು ನಮೂದಿಸಿ. ನಿಮ್ಮ ಸಂಖ್ಯೆಯನ್ನು ಸಂಗ್ರಹಿಸುವುದಿಲ್ಲ ಅಥವಾ ಎಲ್ಲಿಗೂ ಕಳುಹಿಸುವುದಿಲ್ಲ.',
+  ],
   home: ['Home', 'ಮುಖಪುಟ'],
   my: ['My complaints', 'ನನ್ನ ದೂರುಗಳು'],
   role: ['Demo role', 'ಡೆಮೊ ಪಾತ್ರ'],

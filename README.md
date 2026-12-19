@@ -27,6 +27,8 @@ npx.cmd vercel deploy --yes
 
 ## Three-minute walkthrough
 
+Start with a sample mobile number such as `9000000000`. Select **Send OTP** and enter the demo code `123456` shown on screen. No SMS is sent. The app keeps a demo sign-in flag in session storage for this tab. The number and code are never saved. Use **Sign out** in the footer to return to the login screen.
+
 Stay in the same browser profile and on the same origin. A phone will have its own five initial reports. Use **Reset demo** in the footer and confirm to discard all user-created data, changes and drafts and restore the five samples.
 
 1. **0:00–0:30** — From Home switch to ಕನ್ನಡ and back to English. Choose **Report an issue** and **Food safety & hygiene**.
@@ -53,6 +55,6 @@ For the response branch, open an awaiting case in Vendor, acknowledge it, descri
 - React, Vite, TypeScript, Tailwind, Lucide and React Router. Local fonts support English and Kannada. Typed text is preserved. Kannada copy needs native-speaker review before public release.
 - IndexedDB saves records, event histories and JPEG evidence together. Photos are scaled to a maximum long edge of 1280 pixels. Local storage holds preferences and a complaint metadata index. Drafts survive in-app navigation and language switching, but a hard refresh discards an unsubmitted draft.
 - Only the demo control advances the 48-hour deadline. Timeline timestamps show when the presenter acted. Pending includes all open cases except those currently marked escalated. A referral moves the case into the pending group.
-- Directory matching, SMS, WhatsApp, deadlines and referrals are simulations. No real messages or government requests are made. Reports remain unverified. The role selector provides no access control. There is no server sync or authentication inside the app. Never enter real complaints or private information.
+- Sign-in, directory matching, SMS, WhatsApp, deadlines and referrals are simulations. No real messages or government requests are made. Reports remain unverified. The demo OTP and role selector provide no access control. There is no server sync or authentication service. Never enter real complaints or private information.
 - Desktop Chrome checks covered upload, file input configuration, replacement, removal, validation, bilingual switching, shared photos after reload, vendor and office paths, late replies, manual escalation, unknown parties and reset. The production build passed.
 - **Phone check still required.** Open the HTTPS preview on Android Chrome. Try the rear camera, cancel or deny access to confirm the gallery fallback, retake a photo, submit and reload. Confirm the image in both other roles. Native camera behavior and supported file formats depend on the browser. Optional geolocation requires permission. Manual entry works without it.

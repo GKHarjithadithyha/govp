@@ -15,6 +15,7 @@ import {
   ClipboardList,
   House,
   Landmark,
+  LogOut,
   RotateCcw,
   ShieldCheck,
   Store,
@@ -30,6 +31,7 @@ import { blank, Context, Modal, useApp } from './shared'
 import { Home, Inbox } from './Inbox'
 import { Categories, Report } from './Report'
 import { CasePage } from './CasePage'
+import { SignIn } from './SignIn'
 
 const paths = { citizen: '/', vendor: '/vendor', office: '/office' }
 function Header({ toggle }: { toggle: () => void }) {
@@ -111,6 +113,13 @@ function preference() {
 }
 function App() {
   const [lang, setLang] = useState<Language>(preference)
+  const [signedIn, setSignedIn] = useState(() => {
+    try {
+      return sessionStorage.getItem('js:demo') === 'active'
+    } catch {
+      return false
+    }
+  })
   const [records, setRecords] = useState<Complaint[]>([])
   const [draft, setDraft] = useState(blank)
   const [reset, setReset] = useState(false)
@@ -126,6 +135,22 @@ function App() {
       ? 'vendor'
       : 'citizen'
   const t = (key: Key) => messages[lang][key]
+  const toggleLanguage = () => setLang(lang === 'en' ? 'kn' : 'en')
+  function changeSession(active: boolean) {
+    try {
+      if (active) sessionStorage.setItem('js:demo', 'active')
+      else sessionStorage.removeItem('js:demo')
+    } catch {
+      /* Continue in memory if storage is unavailable. */
+    }
+    setSignedIn(active)
+    if (!active) {
+      setDraft(blank)
+      setRecords([])
+      setFlash(undefined)
+      navigate('/', { replace: true })
+    }
+  }
   useEffect(() => {
     document.documentElement.lang = lang
     try {
@@ -139,8 +164,9 @@ function App() {
     setFlash((previous) => (previous === 'saved' ? undefined : previous))
     window.scrollTo(0, 0)
     document.querySelector('main')?.focus({ preventScroll: true })
-  }, [pathname])
+  }, [pathname, signedIn])
   useEffect(() => {
+    if (!signedIn) return
     const load = () =>
       readCases()
         .then(setRecords)
@@ -151,7 +177,7 @@ function App() {
     }
     window.addEventListener('storage', refresh)
     return () => window.removeEventListener('storage', refresh)
-  }, [])
+  }, [signedIn])
   useEffect(() => {
     if (flash) {
       const timer = setTimeout(() => setFlash(undefined), 4200)
@@ -181,7 +207,7 @@ function App() {
       setBusy(false)
     }
   }
-  if (!records.length)
+  if (signedIn && !records.length)
     return (
       <main className="shell py-12">
         <h2>{t(error ? 'loadError' : 'loading')}</h2>
@@ -205,54 +231,64 @@ function App() {
         save: persist,
       }}
     >
-      <Header toggle={() => setLang(lang === 'en' ? 'kn' : 'en')} />
-      <div className={'shell body ' + role}>
-        <main tabIndex={-1}>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/report" element={<Categories />} />
-            <Route path="/report/details" element={<Report />} />
-            <Route path="/complaints" element={<Inbox />} />
-            <Route path="/complaints/:id" element={<CasePage />} />
-            {['vendor', 'office'].map((path) => (
-              <Route key={path} path={'/' + path}>
-                <Route index element={<Inbox key={path} />} />
-                <Route path=":id" element={<CasePage />} />
-              </Route>
-            ))}
-            <Route path="*" element={<Navigate replace to="/" />} />
-          </Routes>
-        </main>
-        <footer>
-          <div>
-            <ShieldCheck size={20} />
-            <span>
-              <b>{t('demo')}</b> · {t('privacy')}
-            </span>
+      {!signedIn ? (
+        <SignIn toggle={toggleLanguage} onSuccess={() => changeSession(true)} />
+      ) : (
+        <>
+          <Header toggle={toggleLanguage} />
+          <div className={'shell body ' + role}>
+            <main tabIndex={-1}>
+              <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/report" element={<Categories />} />
+                <Route path="/report/details" element={<Report />} />
+                <Route path="/complaints" element={<Inbox />} />
+                <Route path="/complaints/:id" element={<CasePage />} />
+                {['vendor', 'office'].map((path) => (
+                  <Route key={path} path={'/' + path}>
+                    <Route index element={<Inbox key={path} />} />
+                    <Route path=":id" element={<CasePage />} />
+                  </Route>
+                ))}
+                <Route path="*" element={<Navigate replace to="/" />} />
+              </Routes>
+            </main>
+            <footer>
+              <div>
+                <ShieldCheck size={20} />
+                <span>
+                  <b>{t('demo')}</b> · {t('privacy')}
+                </span>
+              </div>
+              <button className="text-btn" disabled={busy} onClick={() => setReset(true)}>
+                <RotateCcw size={15} />
+                {t('reset')}
+              </button>
+              <button className="text-btn" disabled={busy} onClick={() => changeSession(false)}>
+                <LogOut size={15} />
+                {t('signOut')}
+              </button>
+            </footer>
           </div>
-          <button className="text-btn" disabled={busy} onClick={() => setReset(true)}>
-            <RotateCcw size={15} />
-            {t('reset')}
-          </button>
-        </footer>
-      </div>
-      {reset && (
-        <Modal title={t('resetTitle')} close={() => setReset(false)}>
-          <p>{t('resetText')}</p>
-          <div className="flex gap-3 mt-5 flex-wrap justify-end">
-            <button className="outline-btn" onClick={() => setReset(false)}>
-              {t('cancel')}
-            </button>
-            <button className="primary danger" onClick={() => persist()} disabled={busy}>
-              {t('reset')}
-            </button>
-          </div>
-        </Modal>
-      )}
-      {flash && (
-        <div role="status" className={'toast ' + (flash === 'saveError' ? 'danger' : '')}>
-          {t(flash)}
-        </div>
+          {reset && (
+            <Modal title={t('resetTitle')} close={() => setReset(false)}>
+              <p>{t('resetText')}</p>
+              <div className="flex gap-3 mt-5 flex-wrap justify-end">
+                <button className="outline-btn" onClick={() => setReset(false)}>
+                  {t('cancel')}
+                </button>
+                <button className="primary danger" onClick={() => persist()} disabled={busy}>
+                  {t('reset')}
+                </button>
+              </div>
+            </Modal>
+          )}
+          {flash && (
+            <div role="status" className={'toast ' + (flash === 'saveError' ? 'danger' : '')}>
+              {t(flash)}
+            </div>
+          )}
+        </>
       )}
     </Context.Provider>
   )

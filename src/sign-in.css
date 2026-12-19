@@ -1,0 +1,267 @@
+.sign-in {
+  --wine: #800026;
+  --gray: #70747e;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  background: #f7f3ed;
+  color: #191e25;
+}
+.sign-in-layout {
+  width: 100%;
+  min-height: 100svh;
+  background: white;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  container-type: inline-size;
+}
+/* Use only the artwork above the white sheet in the supplied reference. */
+.sign-in-art {
+  position: relative;
+  aspect-ratio: 910 / 779;
+  background: #e7ac6b url('../Karnataka government sign-in screen.png') center top / 100% auto
+    no-repeat;
+}
+.sign-in-language,
+.sign-in-submit,
+.sign-in-help {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+}
+.sign-in-language {
+  position: absolute;
+  right: 3.5%;
+  top: 7%;
+  width: max(86px, 19.6%);
+  height: max(34px, 9.25%);
+  gap: 0.42em;
+  border-radius: 100px;
+  background: white;
+  color: #141516;
+  font-size: max(14px, 3.5cqw);
+  box-shadow: 0 2px 10px #5a310b12;
+}
+.sign-in-language svg {
+  color: #414750;
+  width: 1.25em;
+  height: 1.25em;
+}
+.sign-in-language:active {
+  opacity: 1;
+}
+.sign-in-form {
+  position: relative;
+  margin-top: -4.5cqw;
+  padding: 8cqw 5.3cqw max(3.5cqw, env(safe-area-inset-bottom));
+  border-radius: 5.5cqw 5.5cqw 0 0;
+  background: white;
+  font-size: max(14px, 3.58cqw);
+  letter-spacing: -0.015em;
+  line-height: 1.45;
+}
+.sign-in-form p {
+  color: var(--gray);
+}
+.sign-in-brand {
+  font-size: 1.16em;
+  font-weight: 510;
+  margin-bottom: 11.9cqw;
+}
+.sign-in-form h1 {
+  color: inherit;
+  font-size: 2.05em;
+  line-height: 1.18;
+  margin-bottom: 0.09em;
+  font-weight: 750;
+}
+.sign-in-label {
+  margin: 4.9cqw 0 2.2cqw;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 680;
+  letter-spacing: -0.025em;
+}
+.sign-in-label button {
+  color: var(--wine);
+  font-size: 0.92em;
+}
+.sign-in-field {
+  display: flex;
+  align-items: center;
+  border: max(1px, 0.05em) solid #858b95;
+  border-radius: 0.64em;
+  min-height: max(46px, 3.15em);
+}
+.sign-in-field:focus-within {
+  outline: 2px solid var(--wine);
+  outline-offset: 2px;
+}
+.sign-in-field span {
+  flex: none;
+  white-space: nowrap;
+  font-size: 1.15em;
+  font-weight: 550;
+  line-height: 1.12;
+  padding-inline: 1.03em;
+  border-right: 0.055em solid;
+}
+.sign-in-field input[type] {
+  font-size: max(16px, 1.08em);
+  min-height: 2.7em;
+  padding: 0.45em 1em;
+  background: transparent;
+  border: none;
+  outline: none;
+  letter-spacing: inherit;
+}
+.sign-in-field input::placeholder {
+  color: var(--gray);
+}
+#sign-in-error {
+  margin-top: 0.6em;
+  color: var(--red);
+  font-size: 0.92em;
+}
+.sign-in-submit {
+  position: relative;
+  margin: 6.6cqw -0.8cqw 0;
+  width: calc(100% + 1.6cqw);
+  min-height: max(48px, 2.55em);
+  padding: 0.35em 2.2em;
+  border-radius: 0.54em;
+  font-size: 1.34em;
+  color: white;
+  background: var(--wine);
+}
+.sign-in-submit svg {
+  position: absolute;
+  right: 0.75em;
+  width: 1.42em;
+  height: 1.42em;
+}
+.sign-in-submit:hover {
+  background: #66001e;
+}
+.sign-in-help {
+  color: var(--wine);
+  margin: 6.1cqw auto 0;
+  min-height: max(44px, 2.5em);
+  font-size: 1.08em;
+  gap: 0.55em;
+}
+.sign-in-help svg {
+  width: 1.65em;
+  height: 1.65em;
+}
+.sign-in-help:hover,
+.sign-in-label button:hover {
+  text-decoration: underline;
+}
+.sign-in-disclaimer {
+  text-align: center;
+  margin-top: 2.2cqw;
+  font-size: max(12px, 0.8em);
+}
+.sign-in-form:lang(kn) {
+  line-height: 1.65;
+}
+.sign-in-form:lang(kn) h1 {
+  line-height: 1.5;
+}
+@media (min-width: 560px) and (min-aspect-ratio: 3/5) {
+  .sign-in {
+    padding: 24px 0;
+  }
+  .sign-in-layout {
+    width: min(490px, 94vw);
+    min-height: auto;
+    border-radius: 26px;
+    overflow: hidden;
+    box-shadow: 0 20px 65px #53340d1c;
+  }
+}
+@media (min-width: 740px) and (min-aspect-ratio: 1/1) {
+  .sign-in-layout {
+    width: min(1200px, 94vw);
+    grid-template-columns: 56% 1fr;
+    grid-template-rows: auto;
+  }
+  .sign-in-art {
+    aspect-ratio: auto;
+    overflow: hidden;
+    min-height: 45.6cqw;
+    background-size: auto 234.2%;
+  }
+  /* On wide screens the crop can move the original language badge.
+     Cover it with sky from just below it, keeping the button independent. */
+  .sign-in-art::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 100%;
+    aspect-ratio: 910 / 737.4;
+    background: inherit;
+    background-position: center 13.5%;
+    mask-image: radial-gradient(ellipse 16% 9% at 86.8% 12.3%, black 78%, transparent);
+  }
+  .sign-in-language {
+    top: 5%;
+    width: 108px;
+    height: 44px;
+    font-size: 17px;
+  }
+  .sign-in-form {
+    align-self: center;
+    margin: 0;
+    padding: 4cqw;
+    font-size: clamp(15px, 1.38cqw, 17px);
+  }
+  .sign-in-brand {
+    margin-bottom: 4cqw;
+  }
+  .sign-in-label {
+    margin: 2.2cqw 0 0.8cqw;
+  }
+  .sign-in-submit {
+    margin: 2.6cqw 0 0;
+    width: 100%;
+  }
+  .sign-in-help {
+    margin-top: 2cqw;
+  }
+  .sign-in-disclaimer {
+    margin-top: 1cqw;
+  }
+}
+@media (min-width: 740px) and (max-width: 899px) and (min-aspect-ratio: 1/1) {
+  .sign-in {
+    padding: 10px 0;
+  }
+  .sign-in-layout {
+    grid-template-columns: 1fr 1fr;
+    width: 97vw;
+  }
+  .sign-in-art {
+    min-height: 40.7cqw;
+  }
+  .sign-in-language {
+    width: 88px;
+    height: 36px;
+    font-size: 14px;
+    left: 4%;
+  }
+  .sign-in-form {
+    padding: 2cqw 3cqw;
+    font-size: 14px;
+  }
+  .sign-in-brand {
+    margin-bottom: 2cqw;
+  }
+}
