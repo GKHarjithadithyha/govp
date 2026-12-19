@@ -1,0 +1,6 @@
+*.docx
+.check/
+*.zip
+.env*
+dist/
+node_modules/
